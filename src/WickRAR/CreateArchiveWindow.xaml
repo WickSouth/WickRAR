@@ -1,0 +1,96 @@
+<Window x:Class="WickRAR.CreateArchiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nome e parâmetros do arquivo - WickRAR" Width="700" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Icon="pack://application:,,,/Assets/WickRAR.png"
+        Background="{StaticResource WindowBgBrush}" FontFamily="Segoe UI" FontSize="13"
+        Foreground="{StaticResource TextBrush}" AllowDrop="True" Drop="Window_Drop">
+    <Window.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="20">
+        <TextBlock Text="Nome do arquivo" Style="{StaticResource Heading}"/>
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Procurar..."
+                    Click="Browse_Click" Margin="8,0,0,0"/>
+            <TextBox x:Name="OutputBox" Padding="5,4" VerticalContentAlignment="Center"/>
+        </DockPanel>
+
+        <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Coluna da esquerda: formato e compressão -->
+            <StackPanel>
+                <GroupBox Header="Formato do arquivo">
+                    <StackPanel x:Name="FormatPanel"/>
+                </GroupBox>
+                <TextBlock Text="Método de compressão" Style="{StaticResource Heading}" Margin="0,14,0,6"/>
+                <ComboBox x:Name="LevelBox" Padding="6,4"/>
+                <TextBlock Text="Dividir em volumes (partes)" Style="{StaticResource Heading}" Margin="0,14,0,6"/>
+                <ComboBox x:Name="VolumeBox" Padding="6,4" IsEditable="True"
+                          ToolTip="Escolha um tamanho ou digite, por exemplo: 250 MB"/>
+            </StackPanel>
+
+            <!-- Coluna da direita: opções e senha -->
+            <StackPanel Grid.Column="2">
+                <GroupBox Header="Opções">
+                    <StackPanel Margin="0,4,0,-8">
+                        <CheckBox x:Name="SolidCheck" Content="Criar arquivo sólido (comprime mais)"/>
+                        <CheckBox x:Name="RecoveryCheck" Content="Adicionar registro de recuperação (3%)"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Senha (opcional)" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Senha" Foreground="{StaticResource MutedBrush}"/>
+                        <PasswordBox x:Name="PasswordBox1" Padding="5,4" Margin="0,4,0,8"/>
+                        <TextBlock Text="Confirmar senha" Foreground="{StaticResource MutedBrush}"/>
+                        <PasswordBox x:Name="PasswordBox2" Padding="5,4" Margin="0,4,0,10"/>
+                        <CheckBox x:Name="EncryptNamesCheck" Content="Criptografar também os nomes dos arquivos" IsChecked="True"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="FormatNote" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+
+        <TextBlock Text="Itens a compactar" Style="{StaticResource Heading}" Margin="0,16,0,6"/>
+        <ListBox x:Name="SourcesList" Height="120" SelectionMode="Extended" BorderBrush="{StaticResource LineBrush}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip="{Binding}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Style="{StaticResource SecondaryButton}" Content="Adicionar arquivos..." Click="AddFiles_Click"/>
+            <Button Style="{StaticResource SecondaryButton}" Content="Adicionar pasta..." Click="AddFolder_Click" Margin="8,0,0,0"/>
+            <Button Style="{StaticResource SecondaryButton}" Content="Remover" Click="Remove_Click" Margin="8,0,0,0"/>
+        </StackPanel>
+        <TextBlock Text="Dica: você também pode arrastar arquivos e pastas para esta janela."
+                   Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <Button Style="{StaticResource PrimaryButton}" Content="Compactar" IsDefault="True" Click="Ok_Click"/>
+            <Button Style="{StaticResource SecondaryButton}" Content="Cancelar" IsCancel="True" Margin="8,0,0,0"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

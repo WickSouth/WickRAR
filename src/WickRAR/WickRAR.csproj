@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>WickRAR</AssemblyName>
+    <RootNamespace>WickRAR</RootNamespace>
+    <ApplicationIcon>Assets\WickRAR.ico</ApplicationIcon>
+    <Product>WickRAR</Product>
+    <Company>WickSouth</Company>
+    <Authors>WickSouth</Authors>
+    <Copyright>Copyright © 2026 WickSouth</Copyright>
+    <Description>WickRAR - compactador de arquivos</Description>
+    <Version>1.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Resource Include="Assets\WickRAR.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+    <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
+  </ItemGroup>
+
+</Project>

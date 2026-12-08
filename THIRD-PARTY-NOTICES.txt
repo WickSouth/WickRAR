@@ -1,0 +1,90 @@
+WickRAR - Avisos de terceiros / Third-party notices
+===================================================
+
+O WickRAR (Copyright (c) 2026 WickSouth, licença MIT) inclui os componentes
+abaixo. Cada um continua sob a sua própria licença.
+
+WickRAR (Copyright (c) 2026 WickSouth, MIT License) includes the following
+components, each under its own license.
+
+
+-------------------------------------------------------------------------------
+1. SharpCompress
+   https://github.com/adamhathcock/sharpcompress
+-------------------------------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) 2025 Adam Hathcock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+2. .NET runtime, WPF and System.IO.Hashing
+   https://github.com/dotnet/runtime  https://github.com/dotnet/wpf
+-------------------------------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The .NET runtime itself includes further third-party components; their notices
+are reproduced at the end of this file (section 4).
+
+
+-------------------------------------------------------------------------------
+3. Ferramentas externas NÃO incluídas / External tools NOT included
+-------------------------------------------------------------------------------
+
+O WickRAR não inclui, não modifica e não redistribui estes programas. Ele apenas
+os executa quando o próprio usuário já os tem instalados:
+
+* WinRAR / Rar.exe - Copyright (c) Alexander Roshal / win.rar GmbH.
+  Software comercial (shareware). Usado somente para criar arquivos .rar.
+  RAR e WinRAR são marcas registradas de seus donos. O uso do WinRAR depois do
+  período de avaliação exige uma licença do WinRAR: https://www.win-rar.com
+
+* 7-Zip / 7z.exe - Copyright (c) Igor Pavlov. Licença GNU LGPL (com a restrição
+  unRAR para o código de descompressão RAR). https://7-zip.org
+
+
+-------------------------------------------------------------------------------
+4. .NET runtime third-party notices
+-------------------------------------------------------------------------------

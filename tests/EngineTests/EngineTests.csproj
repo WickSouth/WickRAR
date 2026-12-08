@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Testes do motor do WickRAR. Rode com: dotnet run (dentro de tests/EngineTests)
+       Precisa do WinRAR (para os testes de RAR) e do 7-Zip instalados. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\WickRAR\ArchiveService.cs" Link="ArchiveService.cs" />
+    <Compile Include="..\..\src\WickRAR\ExternalTools.cs" Link="ExternalTools.cs" />
+    <Compile Include="..\..\src\WickRAR\SevenZipBackend.cs" Link="SevenZipBackend.cs" />
+    <Compile Include="..\..\src\WickRAR\RarBackend.cs" Link="RarBackend.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+    <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
+  </ItemGroup>
+</Project>
