@@ -8,3 +8,6 @@ App/
 *.pfx
 *.p12
 .vs/
+
+# contexto local para o Claude Code (nao publicar)
+CLAUDE.md
