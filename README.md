@@ -25,7 +25,9 @@
 - **Testar arquivo:** verifica a integridade (CRC) de tudo que está dentro.
 - **Navegação:** entre nas pastas do arquivo, abra um item com duplo clique e extraia só o que estiver selecionado.
 - **Arrastar e soltar:** solte um arquivo compactado para abrir, ou arquivos e pastas para compactar.
-- **Integração com o Windows:** "Extrair aqui", "Extrair para pasta", "Abrir com WickRAR" e "Adicionar ao WickRAR..." no botão direito, além de "Enviar para → WickRAR".
+- **Menu do botão direito do Windows 11:** item **WickRAR ▸** direto no menu novo (sem "Mostrar mais opções"), com
+  Abrir com WickRAR, Extrair aqui, Extrair para pasta e Adicionar ao arquivo... — também funciona com vários itens selecionados.
+- **Integração clássica:** os mesmos itens em "Mostrar mais opções" e "Enviar para → WickRAR".
 - **Seguro:** bloqueia arquivos maliciosos que tentam gravar fora da pasta escolhida ("zip slip") e pergunta antes de substituir arquivos que já existem.
 
 | Tela inicial | Criar arquivo |
@@ -35,7 +37,11 @@
 ## Instalação
 
 1. Baixe o `WickRAR-x.y.z-Setup.exe` na página de [Releases](https://github.com/WickSouth/WickRAR/releases/latest).
-2. Execute e siga os passos. Não precisa de administrador e não precisa instalar o .NET, que já vem junto.
+2. Execute e siga os passos. Não precisa instalar o .NET, que já vem junto.
+
+> **Menu do Windows 11:** com essa opção marcada, o Windows pede **permissão de administrador uma vez**. Ela serve
+> para o Windows confiar no certificado do WickRAR (CN=WickSouth), que assina o pacote do menu. Sem essa opção, o
+> WickRAR funciona normalmente e aparece em "Mostrar mais opções".
 
 > **Aviso do Windows SmartScreen:** o instalador ainda não tem assinatura digital, então o Windows pode
 > mostrar "O Windows protegeu o computador". Clique em **Mais informações → Executar assim mesmo**.
@@ -53,18 +59,26 @@ O WickRAR detecta essas ferramentas sozinho; formatos indisponíveis aparecem de
 
 ## Compilar a partir do código
 
-Requisitos: [.NET SDK 10](https://dotnet.microsoft.com/download) e, para o instalador, [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+Requisitos: [.NET SDK 10](https://dotnet.microsoft.com/download). Para gerar o instalador, também:
+[Inno Setup 6](https://jrsoftware.org/isinfo.php), Visual Studio (ou Build Tools) com C++ e o Windows SDK
+(para a DLL do menu do Windows 11).
 
 ```powershell
 # rodar o programa
 dotnet run --project src/WickRAR
 
-# testes do motor (usa WinRAR e 7-Zip, se instalados)
+# testes do motor (pula o que depende do WinRAR/7-Zip se não estiverem instalados)
 dotnet run --project tests/EngineTests
+
+# uma vez por máquina: cria o certificado que assina o pacote do menu do Windows 11
+powershell -ExecutionPolicy Bypass -File tools/criar-certificado.ps1
 
 # gerar o instalador em dist\
 powershell -ExecutionPolicy Bypass -File build-installer.ps1
 ```
+
+> Quem compilar com um certificado próprio precisa manter `CN=WickSouth` no `Publisher` do
+> `shell/package/AppxManifest.xml` igual ao certificado (ou trocar os dois).
 
 ### Estrutura
 
@@ -73,10 +87,15 @@ src/WickRAR/            aplicativo (WPF / .NET 10)
   ArchiveService.cs     ler, extrair, testar e criar arquivos
   SevenZipBackend.cs    ponte com o 7-Zip (formatos extras, .7z, ZIP com senha)
   RarBackend.cs         ponte com o WinRAR (criar .rar)
-  ShellIntegration.cs   menu do botão direito do Windows
+  ShellIntegration.cs   menu clássico do botão direito
+shell/                  menu do Windows 11 (DLL em C++ + pacote assinado)
 tests/EngineTests/      testes do motor
 installer/WickRAR.iss   instalador (Inno Setup)
+tools/                  scripts auxiliares (certificado)
+docs/ROADMAP.md         próximas features
 ```
+
+Veja também o [histórico de versões](CHANGELOG.md) e o [roadmap](docs/ROADMAP.md). Contribuições são bem-vindas!
 
 ### Linha de comando
 

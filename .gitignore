@@ -4,4 +4,7 @@ build/
 dist/
 App/
 *.user
+# chave privada de assinatura NUNCA vai para o repositório
+*.pfx
+*.p12
 .vs/

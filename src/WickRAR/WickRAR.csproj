@@ -14,7 +14,7 @@
     <Authors>WickSouth</Authors>
     <Copyright>Copyright © 2026 WickSouth</Copyright>
     <Description>WickRAR - compactador de arquivos</Description>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

@@ -11,11 +11,15 @@ int fails = 0;
 void Check(bool ok, string what) { Console.WriteLine((ok ? "OK   " : "FALHA") + " " + what); if (!ok) fails++; }
 bool SameTree(string a, string b) => Directory.EnumerateFiles(a, "*", SearchOption.AllDirectories).All(f => { var rel = Path.GetRelativePath(a, f); var o = Path.Combine(b, rel); return File.Exists(o) && File.ReadAllBytes(o).AsSpan().SequenceEqual(File.ReadAllBytes(f)); });
 List<string> ExtractAll(string arc, string? pw, string dest) { var s = ArchiveService.Read(arc, pw); return ArchiveService.Extract(arc, pw, dest, null, "", s.Entries.Where(e => e.IsDirectory).Select(e => e.Key), true, 0, null, default, s.ViaSevenZip); }
-Console.WriteLine($"Rar.exe: {ExternalTools.Rar}\n7z.exe: {ExternalTools.SevenZip}\n");
+Console.WriteLine($"Rar.exe: {ExternalTools.Rar ?? "(não instalado - testes de RAR serão pulados)"}");
+Console.WriteLine($"7z.exe:  {ExternalTools.SevenZip ?? "(não instalado - testes de 7-Zip serão pulados)"}\n");
+bool hasRar = ExternalTools.Rar != null, has7z = ExternalTools.SevenZip != null;
+void Skip(string what) => Console.WriteLine("PULADO " + what);
 
 // 1) todos os formatos, sem opções
 foreach (var f in FormatInfo.All)
 {
+    if (!f.Available) { Skip($"{f.Label}: ferramenta não instalada"); continue; }
     var arc = Path.Combine(root, "teste" + f.Extension);
     try {
         var opened = ArchiveService.Create(new CreateOptions(arc, new[] { src }, f.Format, 9), null, default);
@@ -29,6 +33,8 @@ foreach (var f in FormatInfo.All)
 }
 
 // 2) RAR: pasta + arquivo solto (não pode pegar o sub/olá.txt como máscara duas vezes)
+if (!hasRar) Skip("testes de criação de RAR (WinRAR não instalado)");
+if (hasRar)
 {
     var arc = Path.Combine(root, "mix.rar");
     ArchiveService.Create(new CreateOptions(arc, new[] { Path.Combine(src, "sub"), Path.Combine(src, "olá.txt") }, CreateFormat.Rar, 6), null, default);
@@ -36,6 +42,7 @@ foreach (var f in FormatInfo.All)
     Check(keys.SequenceEqual(new[] { "olá.txt", "sub/aleatorio.bin", "sub/olá.txt" }), "RAR pasta + arquivo: " + string.Join(", ", keys));
 }
 // 3) RAR completo: senha com nomes cifrados, sólido, volumes de 1 MB, registro de recuperação
+if (hasRar)
 {
     var arc = Path.Combine(root, "cheio.rar");
     var first = ArchiveService.Create(new CreateOptions(arc, new[] { src }, CreateFormat.Rar, 9, "s3nh@ ç", true, true, 1_000_000, true), null, default);
@@ -46,6 +53,8 @@ foreach (var f in FormatInfo.All)
     Check(SameTree(src, Path.Combine(root, "out-cheio", "Minha Pasta ção")) && s.IsSolid, $"RAR senha+sólido+{parts} volumes+recuperação ({Path.GetFileName(first)})");
 }
 // 4) 7z com senha e nomes cifrados + seleção parcial + senha errada
+if (!has7z) Skip("testes de 7z / ZIP com senha (7-Zip não instalado)");
+if (has7z)
 {
     var arc = Path.Combine(root, "senha.7z");
     ArchiveService.Create(new CreateOptions(arc, new[] { src }, CreateFormat.SevenZip, 6, "abc123", true, true), null, default);
@@ -61,6 +70,7 @@ foreach (var f in FormatInfo.All)
     Check(!Directory.EnumerateDirectories(dest, ".wickrar-*").Any(), "pasta temporária removida");
 }
 // 5) ZIP com senha AES-256 (via 7-Zip) lido pelo leitor interno
+if (has7z)
 {
     var arc = Path.Combine(root, "senha.zip");
     ArchiveService.Create(new CreateOptions(arc, new[] { src }, CreateFormat.Zip, 6, "zipzip"), null, default);
@@ -70,6 +80,7 @@ foreach (var f in FormatInfo.All)
     Check(SameTree(src, Path.Combine(root, "out-zipaes", "Minha Pasta ção")), "ZIP AES extrai com a senha");
 }
 // 6) 7z dividido em volumes (.001)
+if (has7z)
 {
     var arc = Path.Combine(root, "vol.7z");
     var first = ArchiveService.Create(new CreateOptions(arc, new[] { src }, CreateFormat.SevenZip, 0, VolumeSize: 1_000_000), null, default);
@@ -77,13 +88,14 @@ foreach (var f in FormatInfo.All)
     Check(first.EndsWith(".7z.001") && SameTree(src, Path.Combine(root, "out-vol7z", "Minha Pasta ção")), $"7z em volumes ({Path.GetFileName(first)}, base \"{ArchiveService.BaseName(first)}\")");
 }
 // 7) 7z corrompido detectado pelo teste
+if (has7z)
 {
     var arc = Path.Combine(root, "ruim.7z"); File.Copy(Path.Combine(root, "teste.7z"), arc, true);
     var b = File.ReadAllBytes(arc); for (int i = 5000; i < 5200; i++) b[i] ^= 0x5A; File.WriteAllBytes(arc, b);
     try { var t = ArchiveService.Test(arc, null, 0, null, default, true, 3); Check(t.Errors.Count > 0, "7z corrompido: " + string.Join(" | ", t.Errors)); }
     catch (Exception ex) { Check(true, "7z corrompido recusado: " + ex.Message); }
 }
-// 8) testes antigos: RAR com senha simples (via WinRAR) e ../
+// 8) proteção contra "../" (zip slip)
 {
     var dest = Path.Combine(root, "x");
     try { ArchiveService.TargetPath(dest, "../../Windows/evil.txt", ""); Check(ArchiveService.TargetPath(dest, "../../Windows/evil.txt", "").StartsWith(Path.GetFullPath(dest)), "../ neutralizado"); }
