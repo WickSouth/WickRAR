@@ -25,7 +25,9 @@ if ($LASTEXITCODE) { throw 'dotnet publish falhou' }
 
 # 2) Licenca e avisos de terceiros (UTF-8 com BOM para o Inno mostrar os acentos)
 $bom = New-Object System.Text.UTF8Encoding $true
-[IO.File]::WriteAllText((Join-Path $build 'LICENSE.txt'), [IO.File]::ReadAllText((Join-Path $root 'LICENSE.txt')), $bom)
+$license = [IO.File]::ReadAllText((Join-Path $root 'LICENSE.txt')) + "`r`n" + ('-' * 79) + "`r`n`r`n" +
+           [IO.File]::ReadAllText((Join-Path $root 'LICENCA-pt-BR.txt'))
+[IO.File]::WriteAllText((Join-Path $build 'LICENSE.txt'), $license, $bom)
 $notices = [IO.File]::ReadAllText((Join-Path $root 'THIRD-PARTY-NOTICES.txt'))
 $dotnetNotices = Get-ChildItem "$env:USERPROFILE\.nuget\packages\system.io.hashing\*\THIRD-PARTY-NOTICES.TXT" -ErrorAction SilentlyContinue |
     Sort-Object FullName | Select-Object -Last 1

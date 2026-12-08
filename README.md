@@ -89,7 +89,7 @@ WickRAR.exe --extract-folder arquivo  extrai para a pasta "nome\"
 
 ## Licença
 
-[MIT](LICENSE.txt) — Copyright (c) 2026 **WickSouth**.
+[MIT](LICENSE.txt) — Copyright (c) 2026 **WickSouth** ([tradução em português](LICENCA-pt-BR.txt)).
 Componentes de terceiros e suas licenças estão em [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 O WickRAR é um projeto independente. Ele **não é afiliado** ao WinRAR, à RARLAB/win.rar GmbH nem ao 7-Zip, e não
